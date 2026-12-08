@@ -3,11 +3,6 @@
 
 #include "MyMesh.h"
 
-#ifdef DISPLAY_CLASS
-  #include "UITask.h"
-  static UITask ui_task(board, display);
-#endif
-
 #ifdef ETHERNET_ENABLED
   #define ETHERNET_CLI_BANNER "MeshCore Repeater CLI"
   #include <helpers/nrf52/EthernetCLI.h>
