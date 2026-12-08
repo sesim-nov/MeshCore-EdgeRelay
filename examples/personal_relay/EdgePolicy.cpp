@@ -213,6 +213,7 @@ static File openPolicyRead(FILESYSTEM* fs) {
 
 static File openPolicyWrite(FILESYSTEM* fs) {
 #if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
+  fs->remove(EDGE_POLICY_FILE);
   return fs->open(EDGE_POLICY_FILE, FILE_O_WRITE);
 #elif defined(RP2040_PLATFORM)
   return fs->open(EDGE_POLICY_FILE, "w");
@@ -303,4 +304,21 @@ bool EdgePolicy::save(FILESYSTEM* fs) {
   f.close();
   _valid = true;
   return true;
+}
+
+
+void EdgePolicy::dump(FILESYSTEM* fs, Stream& out) const {
+  File f = openPolicyRead(fs);
+  out.println("=== EdgePolicy Dump ===");
+  // Print top-level flags/settings here, e.g.:
+  // out.printf("enabled=%d, mode=%u, channel_count=%u\n", _enabled, _mode, _num_channels);
+
+  char c = f.read();
+  while (f.available()) {
+    out.print(c);
+    c = f.read();
+  }
+  
+  f.close();
+  out.println("=======================");
 }

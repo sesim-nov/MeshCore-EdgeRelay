@@ -1283,6 +1283,12 @@ void MyMesh::handleEdgeCommand(char* args, char* reply) {
     return;
   }
 
+  // Dump the policy file to serial
+  if (strcmp(args, "dump") == 0) {
+    edge_policy.dump(_fs, Serial);
+    return;
+  }
+  
   if (strcmp(args, "status") == 0) {
     Serial.printf("edge: policy %s\n", edge_policy.isValid() ? "OK" : "INVALID (receive-only)");
     Serial.printf("  owners: %d  channels: %d  mirror_adverts: %d  fwd_acks: %d\n",

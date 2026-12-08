@@ -64,6 +64,7 @@ public:
   // --- persistence ---
   bool load(FILESYSTEM* fs);   // false -> policy invalid, fail closed
   bool save(FILESYSTEM* fs);
+  void dump(FILESYSTEM* fs, Stream& out) const;
 
   bool isValid() const { return _valid; }
 
